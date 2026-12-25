@@ -1,17 +1,12 @@
+
 class Solution(object):
     def twoSum(self, nums, target):
-        # Creating the empty dictionary.
-        dic = {}
+        
+        map = {}
+        for i in range (len(nums)):
+            balance = target - nums[i]
+            if balance in map:
+                return [map[balance], i]
 
-        for i in range(len(nums)):
-            complement = target - nums[i]
-            # Finding the position and value in the dictionary
+            map[nums[i]] = i
 
-            if complement in dic:
-                return [dic[complement], i]
-
-            # Storing the values in dictionary
-            dic[nums[i]] = i
-
-        return []
-            
